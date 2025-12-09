@@ -35,8 +35,9 @@ Route::get('/', function () {
     } catch (ObjectAlreadyExists $e) {
         // Ignore if the collection already exists to make this route idempotent
     }
-
-    return 'done';
+    $books = file_get_contents(base_path("books.jsonl"));
+    $client->collections['books']->documents->import($books);
+    return 'books imported';
     // to test, do this in the terminal:
     // curl -X GET "http://localhost:8108/collections/books" -H "X-TYPESENSE-API-KEY: xyz"
 });
