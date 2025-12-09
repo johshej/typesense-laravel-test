@@ -37,4 +37,6 @@ Route::get('/', function () {
     }
 
     return 'done';
+    // to test, do this in the terminal:
+    // curl -X GET "http://localhost:8108/collections/books" -H "X-TYPESENSE-API-KEY: xyz"
 });
