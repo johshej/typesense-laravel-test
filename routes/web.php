@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Typesense\Client;
+use Typesense\Exceptions\ObjectAlreadyExists;
 
 Route::get('/', function () {
     $client = new Client([
@@ -28,7 +29,12 @@ Route::get('/', function () {
         'default_sorting_field' => 'ratings_count'
     ];
 
-    $client->collections->create($bookSchema);
+    // Create the collection if it doesn't already exist
+    try {
+        $client->collections->create($bookSchema);
+    } catch (ObjectAlreadyExists $e) {
+        // Ignore if the collection already exists to make this route idempotent
+    }
 
-    return view('done');
+    return 'done';
 });

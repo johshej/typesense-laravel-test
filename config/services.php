@@ -38,7 +38,7 @@ return [
     'typesence' => [
         'api_key' => env('TYPESENCE_API_KEY'),
         'host' => env('TYPESENCE_HOST'),
-        'port' => env('TYPESENCE_API_PORT', 8108),
+        'port' => env('TYPESENCE_PORT', 8108),
         'protocol' => env('TYPESENCE_PROTOCOL', 'http'),
     ]
 
