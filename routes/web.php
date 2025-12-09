@@ -80,10 +80,10 @@ Route::get('/search-collection', function () {
     ]);
 
     $results = $client->collections['books']->documents->search([
-        'q' => 'rowling',
-        'query_by' => 'title, authors',
+        'q' => 'Harry',
+        'query_by' => 'title',
 //        'sort_by' => 'ratings_count:asc'
-        'sort_by' => '_text_match:desc'
+        'sort_by' => '_text_match:desc, ratings_count:desc'
     ]);
 
     $titles = collect($results['hits'])->map(fn($hit) => $hit['document']['title']);
