@@ -83,7 +83,8 @@ Route::get('/search-collection', function () {
         'q' => 'Harry',
         'query_by' => 'title',
 //        'sort_by' => 'ratings_count:asc'
-        'sort_by' => '_text_match:desc, ratings_count:desc'
+        'sort_by' => '_text_match:desc, publication_year:desc, ratings_count:desc',
+        'per_page' => 3,
     ]);
 
     $titles = collect($results['hits'])->map(fn($hit) => $hit['document']['title']);
