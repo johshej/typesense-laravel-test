@@ -4,19 +4,7 @@ use Illuminate\Support\Facades\Route;
 use Typesense\Client;
 use Typesense\Exceptions\ObjectAlreadyExists;
 
-Route::get('/create-collection', function () {
-    $client = new Client([
-        'api_key' => config('services.typesence.api_key'),
-        'nodes' => [
-            [
-                'host' => config('services.typesence.host'),
-                'port' => config('services.typesence.port'),
-                'protocol' => config('services.typesence.protocol'),
-            ]
-        ],
-        'connection_timeout_seconds' => 3,
-    ]);
-
+Route::get('/create-collection', function (Client $client) {
     $bookSchema = [
         'name' => 'books',
         'fields' => [
@@ -44,19 +32,7 @@ Route::get('/create-collection', function () {
 });
 
 
-Route::get('/import-collection', function () {
-    $client = new Client([
-        'api_key' => config('services.typesence.api_key'),
-        'nodes' => [
-            [
-                'host' => config('services.typesence.host'),
-                'port' => config('services.typesence.port'),
-                'protocol' => config('services.typesence.protocol'),
-            ]
-        ],
-        'connection_timeout_seconds' => 3,
-    ]);
-
+Route::get('/import-collection', function (Client $client) {
     $books = file_get_contents(base_path("books.jsonl"));
 
     $response = $client->collections['books']->documents->import($books);
@@ -66,19 +42,7 @@ Route::get('/import-collection', function () {
     return 'books imported';
 });
 
-Route::get('/search-collection', function () {
-    $client = new Client([
-        'api_key' => config('services.typesence.api_key'),
-        'nodes' => [
-            [
-                'host' => config('services.typesence.host'),
-                'port' => config('services.typesence.port'),
-                'protocol' => config('services.typesence.protocol'),
-            ]
-        ],
-        'connection_timeout_seconds' => 3,
-    ]);
-
+Route::get('/search-collection', function (Client $client) {
     $results = $client->collections['books']->documents->search([
         'q' => 'Harry',
         'query_by' => 'title',
@@ -89,4 +53,16 @@ Route::get('/search-collection', function () {
 
     $titles = collect($results['hits'])->map(fn($hit) => $hit['document']['title']);
     return $titles;
+});
+
+Route::get('/filter-search', function (Client $client) {
+    $results = $client->collections['books']->documents->search([
+        'q' => request('q'),
+        'query_by' => 'title',
+//        'sort_by' => 'ratings_count:asc'
+        'sort_by' => '_text_match:desc, ratings_count:desc',
+        'per_page' => 50,
+    ]);
+
+    return $results;
 });
