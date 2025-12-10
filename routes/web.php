@@ -12,7 +12,8 @@ Route::get('/search', function (Client $client) {
         'query_by' => 'title,authors',
     ]);
 
-    $results = collect ($results['hits'])->pluck('document.title');
+    $results = collect($results['hits'])->pluck('highlights')->flatten(1)->pluck('snippet');
+//    return $results;
     return view('search', [
         'results' => $results
     ]);
