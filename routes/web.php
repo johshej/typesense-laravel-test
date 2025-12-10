@@ -62,7 +62,7 @@ Route::get('/filter-search', function (Client $client) {
 //        'sort_by' => 'ratings_count:asc'
         'sort_by' => '_text_match:desc, ratings_count:desc',
         'per_page' => 50,
-        'filter_by' => 'publication_year:=[1990..2000,2010..2020]'
+        'filter_by' => 'publication_year:<1950 || authors:=Blake Crouch'
     ]);
 
     return $results;
