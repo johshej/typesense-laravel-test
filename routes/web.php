@@ -1,8 +1,16 @@
 <?php
 
+use App\Models\Cource;
 use Illuminate\Support\Facades\Route;
 use Typesense\Client;
 use Typesense\Exceptions\ObjectAlreadyExists;
+
+Route::get('/search-scout', function () {
+    $query = request('q', '*');
+    $results = Cource::search($query)->raw();
+//dd($results);
+    return response()->json($results);
+});
 
 Route::get('/search', function (Client $client) {
     $query = request('q', '*');
